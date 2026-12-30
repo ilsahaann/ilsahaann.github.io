@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Strawberry Diary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A clean pink personal blog with a laughing white hamster mascot. Write diary entries with photos, date, weather, mood and writing times, keep a list of songs and playlists on repeat, and log hikes, workouts and sports with weekly totals.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -185,6 +186,37 @@ button.tiny{font-size:.8rem}
 body.scened header{background:none}
 body.scened .head{background:#ffffffeb;border-radius:14px;padding:8px 18px}
 @media(min-width:721px){#map{aspect-ratio:5/2}}
+body.roomy{background:transparent}
+body.roomy .wrap{max-width:none}
+#music{width:100%;max-width:1240px;margin:0 auto}
+#music .stage{display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr auto auto;gap:14px 24px;min-height:calc(100vh - 110px);padding-block:8px 16px}
+.panel{background:#ffffffee;color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 10px 30px #0003;min-width:0}
+.panel h3{margin:0}
+.roompill{grid-column:1;justify-self:start;align-self:start;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;border-radius:999px;padding:10px 22px}
+.roompill b{font:600 1.3rem var(--disp)}
+.genres{grid-column:1;grid-row:3;justify-self:start;max-width:560px;width:100%}
+.genres .pie{margin-top:8px}.genres .pie svg{width:130px;height:130px}.genres .pie li{font-size:.9rem}.genres .acts{justify-content:flex-start;margin-top:6px}
+#live{grid-column:1;grid-row:4;justify-self:start;max-width:520px;width:100%;margin:0}
+#credit{grid-column:1/-1;justify-self:start;background:#000a;color:#fff;border-radius:6px;padding:2px 8px}
+#credit:empty{display:none}
+#credit a{color:#fff}
+.receipt{grid-column:2;grid-row:1/5;align-self:start;max-height:calc(100vh - 100px);overflow-y:auto;background:#fbfaf6;color:#1d1b1a;font:400 1.02rem/1 VT323,"Courier New",monospace;text-transform:uppercase;padding:12px 16px;box-shadow:0 14px 40px #0005;min-width:0}
+.receipt .rh{text-align:center}
+.receipt .rh b{display:block;font-size:1.9rem;font-weight:400;line-height:1}
+.receipt hr{border:0;border-top:2px dashed #1d1b1a;margin:5px 0}
+.receipt .row{display:grid;grid-template-columns:20px 32px minmax(0,1fr) auto;gap:8px;align-items:center;margin:3px 0;flex-direction:row}
+.receipt .row img,.receipt .row i{width:32px;height:32px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-style:normal}
+.receipt .row i{border:1px solid #1d1b1a}
+.receipt .row span{overflow-wrap:anywhere}
+.receipt .row.head{margin:0}
+.receipt a{color:inherit;text-decoration:none}.receipt a:hover{text-decoration:underline}
+.receipt .sum{display:flex;justify-content:space-between;gap:8px}
+.receipt .bars39{height:24px;margin:5px 8px 3px;background:repeating-linear-gradient(90deg,#1d1b1a 0 2px,transparent 2px 4px,#1d1b1a 4px 5px,transparent 5px 9px,#1d1b1a 9px 12px,transparent 12px 14px)}
+#music .logs{background:#fff8fbf2;color:var(--ink);border-radius:18px;padding:4px 22px 22px;margin-top:8px}
+#scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+#scene svg{position:absolute;inset:0}
+#scene .tint{position:absolute;inset:0}
+@media(max-width:860px){.receipt{max-height:none}#music .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}.receipt,.genres,#live,.roompill,#credit{grid-column:1;grid-row:auto}.receipt{justify-self:stretch}.roompill{margin-bottom:180px;border-radius:18px}}
 @media(max-width:720px){#tabs button[data-t]{letter-spacing:.06em}header{grid-template-columns:minmax(0,1fr);padding-block:40px 32px;gap:28px}.blob{order:-1;width:220px}.bar{min-height:0;padding-top:10px}.links{gap:14px;margin-left:0;width:100%}}
 </style>
 </head><body>
@@ -212,13 +244,17 @@ body.scened .head{background:#ffffffeb;border-radius:14px;padding:8px 18px}
 <section id="home"><div class="head"><h2>Lately…</h2><span class="n" id="n-home"></span></div><div class="filters" id="filters"><button class="tiny on" data-filter="all">✷ All</button><button class="tiny" data-filter="entry">Diary</button><button class="tiny" data-filter="song">Music</button><button class="tiny" data-filter="move">Activity</button></div><div id="feed" class="grid"></div></section>
 <section id="drafts" hidden><h2>Your drafts</h2><div id="draft-list"></div></section>
 <section id="music" hidden>
-<div class="head"><h2>On my mind…</h2><span class="n" id="n-music"></span></div>
-<div class="peek"><span id="room-name"></span></div>
-<div class="card" id="live" hidden><h3>Live from Spotify</h3><div id="nowplaying"><p>Checking…</p></div><div class="acts" style="justify-content:flex-start"><button class="tiny" id="connect">Connect Spotify</button><button class="tiny" data-sync>Refresh</button></div><label style="flex-direction:row;align-items:center"><input type="checkbox" id="showsp" style="width:auto">Show my top songs to visitors</label><div></div><small id="live-msg" role="status"></small></div>
-<div class="cols"><div class="card"><h3>Genres, past 30 days</h3><div class="acts" style="justify-content:flex-start;margin-top:8px" id="sources"></div><small id="src-note"></small><div class="pie" id="pie"></div></div>
-<div class="card"><h3>Top 10 songs, past 30 days</h3><div id="top"></div></div></div>
+<div class="stage">
+<div class="panel roompill"><b>On my mind…</b><span id="room-name"></span><span class="n" id="n-music"></span></div>
+<aside class="receipt" aria-label="Top 10 songs"><div id="top"></div></aside>
+<div class="panel genres"><h3>Genres, past 30 days</h3><div class="pie" id="pie"></div><div class="acts" id="sources"></div><small id="src-note"></small></div>
+<div class="panel" id="live" hidden><h3>Live from Spotify</h3><div id="nowplaying"><p>Checking…</p></div><div class="acts" style="justify-content:flex-start"><button class="tiny" id="connect">Connect Spotify</button><button class="tiny" data-sync>Refresh</button></div><label style="flex-direction:row;align-items:center"><input type="checkbox" id="showsp" style="width:auto">Show my top songs to visitors</label><div></div><small id="live-msg" role="status"></small></div>
+<small id="credit"></small>
+</div>
+<div class="logs">
 <h2 style="margin-top:28px">My music logs</h2>
 <p><button class="main" data-add="song" hidden>Log some music</button></p><div id="song-slot"></div><div id="song-list" class="cols"></div>
+</div>
 </section>
 <section id="diary" hidden><div class="head"><h2>Dear diary…</h2><span class="n" id="n-diary"></span></div><button class="main" data-add="entry" hidden>Write a new entry</button><div id="entry-list"></div></section>
 <section id="moves" hidden><div class="head"><h2>Out and about…</h2><span class="n" id="n-moves"></span></div><button class="main" data-add="move" hidden>Log an activity</button><div class="cols"><div class="card" style="grid-column:1/-1"><h3>Where you move</h3><p><small>Drag to move around. Warmer colors mean more activities.</small></p><canvas id="map" role="img" aria-label="World heat map of your activities"></canvas>
@@ -596,7 +632,7 @@ async function syncLive(force){
    for(const i of recent.items)seen[i.played_at]={at:Date.parse(i.played_at),id:i.track.id};
    for(const k in seen)if(seen[k].at<cutoff)delete seen[k];store.set("sp-plays",seen);
    const counts={};for(const x of Object.values(seen))counts[x.id]=(counts[x.id]||0)+1;
-   const list=top.items.map(t=>({title:t.name,artist:t.artists.map(a=>a.name).join(", "),aid:t.artists[0].id,first:t.artists[0].name,url:t.external_urls?.spotify||"",plays:counts[t.id]||0}));
+   const list=top.items.map(t=>({title:t.name,artist:t.artists.map(a=>a.name).join(", "),aid:t.artists[0].id,first:t.artists[0].name,url:t.external_urls?.spotify||"",plays:counts[t.id]||0,art:t.album?.images?.at(-1)?.url||"",ms:t.duration_ms||0}));
    const by={};
    for(const x of list){if(by[x.aid])continue;let g="Other";try{const a=await spGet("artists/"+x.aid);g=toGenre((a.genres||[]).join(" "))}catch{}by[x.aid]=g==="Other"?await itunesGenre(x.first):g}
    const genres={};for(const x of list)genres[by[x.aid]]=(genres[by[x.aid]]||0)+1;
@@ -615,6 +651,15 @@ function pie(counts){
  const slices=list.map(([g,n],i)=>{const a=at;at+=n/total;return n===total?`<circle cx="50" cy="50" r="48" fill="${COLORS[i]}"/>`:`<path d="M50 50L${pt(a)}A48 48 0 ${at-a>.5?1:0} 1 ${pt(at)}Z" fill="${COLORS[i]}" stroke="#fff" stroke-width=".7"><title>${esc(g)}</title></path>`});
  return `<svg viewBox="0 0 100 100" role="img" aria-label="Genre pie chart">${slices.join("")}</svg><ul>${list.map(([g,n],i)=>`<li><i style="background:${COLORS[i]}"></i>${esc(g)} · ${Math.round(n/total*100)}%</li>`).join("")}</ul>`;
 }
+const mss=ms=>{const t=Math.round(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=String(t%60).padStart(2,"0");return h?`${h}:${String(m).padStart(2,"0")}:${x}`:`${m}:${x}`};
+function receipt(top,src){
+ const https=u=>/^https:\/\//.test(u||""),timed=top.some(x=>x.ms),total=top.reduce((s,x)=>s+(timed?+x.ms||0:+x.plays||0),0);
+ const rows=top.map((x,i)=>{const name=`${esc(x.title)}${x.artist?" - "+esc(x.artist):""}`,art=https(x.art)?`<img src="${esc(x.art)}" alt="">`:`<i aria-hidden="true">♫</i>`;
+  return`<div class="row"><span>${String(i+1).padStart(2,"0")}</span>${art}<span>${https(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${name}</a>`:name}</span><span>${timed?(x.ms?mss(x.ms):""):x.plays?"x"+esc(x.plays):""}</span></div>`}).join("");
+ return`<div class="rh"><b>TOP TEN</b><span>${src==="spotify"?"Last month":"My logs, past 30 days"}</span></div><hr><div>Order #${String(top.length).padStart(4,"0")} for ${esc($("#brand").textContent)}<br>${esc(new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}</div><hr>
+ <div class="row head"><span>No</span><span></span><span>Item</span><span>${timed?"Amt":"Plays"}</span></div><hr>${rows||"<p>Nothing from the past 30 days yet.</p>"}<hr>
+ <div class="sum"><span>Item count:</span><span>${top.length}</span></div><div class="sum"><span>Total:</span><span>${timed?mss(total):total}</span></div><hr><div class="rh">${src==="spotify"?"Data from Spotify":"Logged by hand"}<div class="bars39" aria-hidden="true"></div>Thank you for listening!</div>`;
+}
 function renderMusic(){
  const from=ymd(new Date(Date.now()-30*864e5));
  const recent=data.songs.filter(x=>ymd(new Date(x.created))>=from);
@@ -629,9 +674,9 @@ function renderMusic(){
   top=[...m.values()].sort((a,b)=>b.plays-a.plays).slice(0,10);
  }
  $("#sources").innerHTML=fresh?`<button class="tiny${src==="spotify"?" on":""}" data-src="spotify">Spotify</button><button class="tiny${src==="logs"?" on":""}" data-src="logs">My logs</button>`:"";
- $("#src-note").textContent=src==="spotify"&&spotify.live?`Most played on Spotify, looked up ${new Date(spotify.imported).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Spotify\\'s ranking from about the past 4 weeks. Play counts only include plays seen since this site started checking.`:src==="spotify"&&spotify.helper?`Spotify's ranking from about the past 4 weeks, synced ${day(ymd(new Date(spotify.imported)))}. Play counts only include plays the helper has seen since ${day(ymd(new Date(spotify.since)))}. Only you see this.`:src==="spotify"?`From the Spotify file you added ${day(ymd(new Date(spotify.imported)))}. Its newest play is ${day(ymd(new Date(spotify.latest)))}. Only you see this.`:"From the music logged here in the past 30 days.";
+ $("#src-note").textContent=src==="spotify"&&spotify.live?`Most played on Spotify, looked up ${new Date(spotify.imported).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Ranked over about the past 4 weeks.`:src==="spotify"&&spotify.helper?`Spotify's ranking from about the past 4 weeks, synced ${day(ymd(new Date(spotify.imported)))}. Play counts only include plays the helper has seen since ${day(ymd(new Date(spotify.since)))}. Only you see this.`:src==="spotify"?`From the Spotify file you added ${day(ymd(new Date(spotify.imported)))}. Its newest play is ${day(ymd(new Date(spotify.latest)))}. Only you see this.`:"From the music logged here in the past 30 days.";
  $("#pie").innerHTML=pie(counts);
- $("#top").innerHTML=top.length?`<ol class="top">${top.map(x=>`<li><b>${esc(x.title)}</b>${x.artist?" · "+esc(x.artist):""}<br>${`<small>${x.plays?`${src==="spotify"?"Listened":"Logged"} ${x.plays} ${x.plays===1?"time":"times"}`:"No plays counted yet"}</small>`}</li>`).join("")}</ol>`:"<p>Nothing from the past 30 days yet.</p>";
+ $("#top").innerHTML=receipt(top,src);
  const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0];
  setScene(tab==="music"?best||"":null);
  $("#song-list").innerHTML=[...data.songs].sort((a,b)=>b.created-a.created).map(x=>`<article class="card" id="i-${esc(x.id)}"><h3>${esc(x.title)}</h3><div class="tag">${esc(x.artist)}</div>
@@ -641,10 +686,23 @@ function renderMusic(){
 
 /* ---------- genre backgrounds ---------- */
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const lasers=()=>many(9,i=>`<g class="laser" style="transform-origin:${150+i*112}px 0;animation-delay:-${i*.7}s"><line x1="${150+i*112}" y1="0" x2="${i*150}" y2="800" stroke="${["#39ff9a","#ff2fd0","#2fd9ff"][i%3]}" stroke-width="4" opacity=".55"/></g>`);
 const sky=(a,b,id)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#${id})"/>`;
 const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
 const dot=(x,y,r,c,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o}"/>`;
 const crowd=c=>many(30,i=>dot(i*42,740+(i*37%50),34,c)+rect(i*42-34,760+(i*37%50),68,90,c));
+/* room photos need the hosted website; the Claude preview blocks outside pictures */
+const PHOTOS={
+"Classical":["photo-1744176376158-9f00794ba179","Ria Nurul Kamariah","a-white-grand-piano-in-a-luxurious-room-mYc70IXi7_E"],
+"EDM":["photo-1762674541520-354b784e7abc","Trojan Yao","crowd-celebrating-with-confetti-and-colorful-lights-rTJ1g92XYbY"],
+"Indie / bedroom pop":["photo-1764760764956-fcb78be107a5","Archee Lal","warm-light-illuminates-a-bedroom-with-a-bed-and-plant-hkCXcR2mcds"],
+"Pop":["photo-1763322564752-12ce8fae2bfe","Luigi Ritchie","blurred-crowd-at-a-concert-with-glowing-lights-CGmDxiTURBU"],
+"K-pop":["photo-1783547862145-2c5097db6cdb","Shantell Jones","a-vibrant-city-street-at-night-with-many-illuminated-signs-GCcIT4iJhLQ"],
+"Hip-hop":["photo-1546874177-9e664107314e","Yohan Cho","lighted-city-skyline-at-night-Mwvhyd22Lyw"],
+"R&B / soul":["photo-1780019678523-0a5293d896e3","Inc inductgroup","musician-at-white-piano-in-a-dimly-lit-art-filled-bar-QEJxibBzE-M"],
+"Rock":["photo-1555086156-e6c7353d283f","Aleksandr Popov","people-silhouettes-in-red-light-R25Q-pAUeY8"],
+"Jazz":["photo-1781446989517-89a3c18b1b29","Priyanka Chechi","musicians-perform-live-in-a-dimly-lit-jazz-club-9zh8fSUQb8w"],
+"Other":["photo-1773847469674-189153e5e32d","Clay Banks","bright-sunroom-with-plants-and-dining-table-BnDI_MVomAI"]};
 const SCENES={
 "Classical":["Piano room",()=>sky("#f3e6d3","#d9c2a3","g1")+rect(0,560,1200,240,"#8a5a3b")+many(14,i=>rect(i*92,560,3,240,"#6f4530"))+
  [420,620].map(x=>rect(x,90,160,360,"#bfe0ee",80)+rect(x+76,90,8,360,"#fff")+rect(x,260,160,8,"#fff")).join("")+rect(0,0,190,620,"#8c2f45")+rect(1010,0,190,620,"#8c2f45")+
@@ -660,10 +718,17 @@ const SCENES={
 "Jazz":["Jazz club",()=>sky("#1c1424","#4a2a22","g9")+dot(600,330,260,"#ffb44d",.18)+dot(600,330,160,"#ffb44d",.22)+rect(596,330,8,330,"#cda45e")+rect(570,300,60,60,"#cda45e",28)+[150,950].map(x=>rect(x,590,120,16,"#d9b48a",8)+rect(x+54,606,12,110,"#8a6a50")+rect(x+50,545,14,45,"#ffd27a",6)).join("")+rect(0,690,1200,110,"#2b1712")]
 };
 function setScene(genre){
- const box=$("#scene"),on=genre!==null,found=on&&SCENES[genre];
- box.hidden=!found;document.body.classList.toggle("scened",!!found);
- $("#room-name").textContent=found?found[0]:"Your room appears once there's a top genre";
- if(found&&box.dataset.g!==genre){box.dataset.g=genre;box.innerHTML=`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${found[1]()}</svg>`}
+ const box=$("#scene"),on=genre!==null,found=on&&SCENES[genre],photo=on&&PHOTOS&&(PHOTOS[genre]||PHOTOS.Other);
+ box.hidden=!(found||photo);document.body.classList.toggle("roomy",on&&!box.hidden);
+ $("#room-name").textContent=found?found[0]:"Your room changes with your top genre";
+ const key=String(genre);
+ if(box.hidden){$("#credit").textContent="";return}
+ if(box.dataset.g===key)return;box.dataset.g=key;
+ const draw=inner=>`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${inner}</svg>`;
+ if(!photo){box.innerHTML=draw(found[1]());$("#credit").textContent="";return}
+ box.innerHTML=`<img alt="" src="https://images.unsplash.com/${photo[0]}?fm=jpg&q=70&w=2000&fit=max&auto=format">`+(genre==="Indie / bedroom pop"?`<div class="tint" style="background:linear-gradient(200deg,#ffb45a66,#ff7a5a22 60%,transparent)"></div>`:genre==="EDM"?draw(lasers()):"");
+ box.querySelector("img").onerror=e=>{e.target.remove();$("#credit").textContent="";if(found)box.innerHTML=draw(found[1]())};
+ $("#credit").innerHTML=`Photo by <a href="https://unsplash.com/photos/${photo[2]}" target="_blank" rel="noopener">${photo[1]}</a> on Unsplash`;
 }
 
 /* ---------- pages ---------- */
