@@ -156,10 +156,10 @@ ol.top{margin:8px 0 0;padding-left:26px}ol.top li{padding:5px 0;border-bottom:1p
 .feed .route{width:84px;height:84px;margin:0;flex:none}
 #map{display:block;width:100%;aspect-ratio:2/1.2;border-radius:6px;touch-action:none;cursor:grab;background:#fbeef3}
 #mascot{cursor:pointer}
-#mascot.swell{transform-origin:center;animation:swell 2s cubic-bezier(.2,.65,.35,1) forwards;will-change:transform,border-radius,filter}
+#mascot.swell{transform-origin:center;animation:swell 1s ease-in-out forwards;will-change:transform,border-radius,filter}
 #mascot.gone{visibility:hidden}
 #mascot.back{animation:back .5s ease-out}
-@keyframes swell{0%{transform:scale(1,1) rotate(0deg);border-radius:50%;filter:brightness(1)}35%{transform:scale(1.28,1.16) rotate(-2deg);border-radius:46% 54% 49% 51%/52% 46% 54% 48%}70%{transform:scale(1.62,1.48) rotate(2deg);border-radius:43% 57% 55% 45%/48% 55% 45% 52%;filter:brightness(1.18)}100%{transform:scale(1.95,1.82) rotate(0deg);border-radius:40% 60% 52% 48%/55% 43% 57% 45%;filter:brightness(2.2)}}
+@keyframes swell{from{transform:scale(1,1);border-radius:50%;filter:brightness(1)}to{transform:scale(1.95,1.82);border-radius:40% 60% 52% 48%/55% 43% 57% 45%;filter:brightness(1.7)}}
 @keyframes back{from{transform:scale(0)}70%{transform:scale(1.15)}}
 #boom{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 /* magazine layout: wide page, big masthead, card grids */
@@ -404,6 +404,15 @@ body.shelving .wrap>:not(#pw):not(#toast):not(#zoom):not(#status){display:none!i
 .px .meter{height:18px;border:3px solid #3a1d14;background:#f1dcb8;margin:10px 0 4px}
 .px .meter i{display:block;height:100%;background:repeating-linear-gradient(90deg,#c4532f 0 8px,#a83f24 8px 10px)}
 .px .dim{color:#8a5a44}
+#find{position:absolute;left:16px;top:16px;width:min(290px,calc(100% - 44px));padding:8px;z-index:5;box-sizing:border-box}
+#find input{font:inherit;width:100%;box-sizing:border-box;border:3px solid #3a1d14;border-radius:0;background:#fffaf0;color:#3a1d14;padding:5px 8px}
+#found{max-height:240px;overflow-y:auto}
+#found button{display:block;width:100%;text-align:left;font:inherit;border:0;border-radius:0;background:none;color:#3a1d14;padding:7px 4px;border-top:3px dashed #d99a5b;cursor:pointer;overflow-wrap:anywhere}
+#found button:hover,#found button:focus-visible{background:#f1dcb8}
+#found p{margin:8px 4px 2px}
+#shelf .bk.miss{opacity:.3}
+#shelf .bk.hit .hl{opacity:1}
+#shelf .bk.hit .body{filter:brightness(1.3) drop-shadow(0 0 3px #ffe27a)}
 #addbook{position:absolute;left:16px;bottom:16px;font:400 1.3rem VT323,monospace;background:#fff4dc;color:#3a1d14;border:4px solid #3a1d14;border-radius:0;padding:6px 14px;box-shadow:5px 5px 0 #0006}
 #bookpage{position:fixed;inset:0;z-index:18;background:#1b0b08cc;display:flex;align-items:center;justify-content:center;padding:18px}
 #bookpage .px{width:min(520px,100%);max-height:100%;overflow-y:auto;padding:22px 24px}
@@ -415,6 +424,33 @@ body.shelving .wrap>:not(#pw):not(#toast):not(#zoom):not(#status){display:none!i
 #bookpage .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
 #bookpage .log{border-top:3px dashed #d99a5b;padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){#shelf .bk .body{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+/* music page: wide layout, receipt fills the right third */
+body.roomy .wrap{max-width:none}
+body.roomy #music{max-width:none}
+body.roomy #music .stage{grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:20px clamp(24px,3vw,56px)}
+#music .side{grid-column:2;grid-row:1/span 4;min-width:0;display:flex;flex-direction:column;gap:28px;container-type:inline-size}
+body.roomy #music .logs{grid-column:1;grid-row:2}
+body.roomy #music #live{grid-column:1;grid-row:3}
+body.roomy #credit{grid-column:1;grid-row:4;align-self:start}
+body.roomy #music .side .receipt{width:100%;font-size:1rem;font-size:clamp(1rem,4.7cqw,1.9rem);line-height:1.05;padding:1.1em 1em}
+body.roomy #music .receipt .rh b{font-size:2.1em}
+body.roomy #music .receipt .row{grid-template-columns:1.2em 2.1em minmax(0,1fr) auto;gap:.45em;margin:.22em 0}
+body.roomy #music .receipt .row img,body.roomy #music .receipt .row i{width:2.1em;height:2.1em}
+body.roomy #music .receipt .bars39{height:1.8em}
+body.roomy #music .genres{grid-column:1;grid-row:1;width:100%}
+body.roomy #music .logs{border-top:1px solid rgba(255,255,255,.24);padding-top:20px}
+body.roomy #music .logs h2,body.roomy #music .genres h3,body.roomy #music #live h3{font-family:"Press Start 2P",monospace;font-weight:400;letter-spacing:0;line-height:1.4;overflow-wrap:anywhere}
+body.roomy #music .genres h3,body.roomy #music .logs h2{font-size:clamp(1.4rem,2.2vw,2rem)}
+body.roomy #music #live h3{font-size:clamp(1.1rem,1.7vw,1.5rem)}
+#music a.music-art{display:block}
+#clock{display:block;width:170px;height:170px;margin-top:22px;filter:drop-shadow(0 10px 18px #b4305f2e)}
+@media(max-width:860px){
+ body.roomy #music .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+ #music .side,body.roomy #music .genres,body.roomy #music .logs,body.roomy #music #live,body.roomy #credit{grid-column:1;grid-row:auto}
+}
 </style>
 </head><body>
 <nav id="tabs"><div class="bar">
@@ -433,6 +469,14 @@ body.shelving .wrap>:not(#pw):not(#toast):not(#zoom):not(#status){display:none!i
 <label>Little line under it<input id="n-tag" maxlength="80"></label>
 <div class="acts"><button type="button" id="n-cancel">Cancel</button><button class="main">Save name</button></div>
 </form>
+<svg id="clock" viewBox="0 0 100 100" role="img" aria-label="Clock">
+<circle cx="50" cy="50" r="47" fill="#fff" stroke="#b4305f" stroke-width="3"/>
+<g id="ticks" stroke="#2e1f27" stroke-linecap="round"></g>
+<line id="h-hand" x1="50" y1="54" x2="50" y2="28" stroke="#2e1f27" stroke-width="4" stroke-linecap="round"/>
+<line id="m-hand" x1="50" y1="55" x2="50" y2="17" stroke="#2e1f27" stroke-width="2.5" stroke-linecap="round"/>
+<line id="s-hand" x1="50" y1="61" x2="50" y2="12" stroke="#e0457b" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="3" fill="#b4305f"/>
+</svg>
 </div>
 <div class="blob"><img id="mascot" alt="Laughing white hamster"><span>hello, you!</span></div>
 </header>
@@ -443,10 +487,12 @@ body.shelving .wrap>:not(#pw):not(#toast):not(#zoom):not(#status){display:none!i
 <section id="music" hidden>
 <div class="stage">
 <span id="room-name" hidden></span><span id="n-music" hidden></span>
+<div class="panel genres"><h3>breakdown</h3><div class="pie" id="pie"></div><div class="acts" id="sources"></div><small id="src-note"></small></div>
+<div class="side">
 <aside class="receipt" aria-label="Top 10 songs"><div id="top"></div></aside>
-<div class="panel genres"><h3>Genres, past 30 days</h3><div class="pie" id="pie"></div><div class="acts" id="sources"></div><small id="src-note"></small></div>
+</div>
 <div class="logs">
-<h2>My music logs</h2>
+<h2>music</h2>
 <p><button class="main" data-add="song" hidden>Log some music</button></p><div id="song-slot"></div><div id="song-list" class="cols"></div>
 </div>
 <div class="panel" id="live" hidden><h3>Live from Spotify</h3><div id="nowplaying"><p>Checking…</p></div><div class="acts" style="justify-content:flex-start"><button class="tiny" id="connect">Connect Spotify</button><button class="tiny" data-sync>Refresh</button></div><label style="flex-direction:row;align-items:center"><input type="checkbox" id="showsp" style="width:auto">Show my top songs to visitors</label><div></div><small id="live-msg" role="status"></small></div>
@@ -884,13 +930,13 @@ function renderMusic(){
   top=[...m.values()].sort((a,b)=>b.plays-a.plays).slice(0,10);
  }
  $("#sources").innerHTML=fresh?`<button class="tiny${src==="spotify"?" on":""}" data-src="spotify">Spotify</button><button class="tiny${src==="logs"?" on":""}" data-src="logs">My logs</button>`:"";
- $("#src-note").textContent=src==="spotify"&&spotify.live?`Most played on Spotify, looked up ${new Date(spotify.imported).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Ranked over about the past 4 weeks.`:src==="spotify"&&spotify.helper?`Spotify's ranking from about the past 4 weeks, synced ${day(ymd(new Date(spotify.imported)))}. Play counts only include plays the helper has seen since ${day(ymd(new Date(spotify.since)))}. Only you see this.`:src==="spotify"?`From the Spotify file you added ${day(ymd(new Date(spotify.imported)))}. Its newest play is ${day(ymd(new Date(spotify.latest)))}. Only you see this.`:"From the music logged here in the past 30 days.";
+ $("#src-note").textContent=src==="spotify"&&spotify.imported?`Refreshed ${new Date(spotify.imported).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:"";
  $("#pie").innerHTML=pie(counts);
  $("#top").innerHTML=receipt(top,src);
  const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0]?.[0];
  setScene(tab==="music"?best||"":null);
  $("#song-list").innerHTML=[...data.songs].sort((a,b)=>b.created-a.created).map(x=>`<article class="music-tile" id="i-${esc(x.id)}">
- <div class="music-art">${/^https:\/\//.test(x.art||"")?`<img src="${esc(x.art)}" alt="${esc(x.title)} cover" loading="lazy">`:`<div class="music-fallback" aria-hidden="true">♫</div>`}</div>
+ ${/^https:\/\//.test(x.link||"")?`<a class="music-art" href="${esc(x.link)}" target="_blank" rel="noopener" aria-label="Open ${esc(x.title)}">`:`<div class="music-art">`}${/^https:\/\//.test(x.art||"")?`<img src="${esc(x.art)}" alt="${esc(x.title)} cover" loading="lazy">`:`<div class="music-fallback" aria-hidden="true">♫</div>`}${/^https:\/\//.test(x.link||"")?"</a>":"</div>"}
  <h3>${esc(x.title)}</h3><p class="music-artist">${esc(x.artist||"")}</p>
  <div class="pills"><span class="pill">${esc(day(ymd(new Date(x.created))))}</span>${x.genre&&x.genre!=="Auto"?`<span class="pill">${esc(x.genre)}</span>`:""}${badge(x)}</div>
  ${x.note?`<p class="music-note">${esc(x.note)}</p>`:""}
@@ -1043,7 +1089,7 @@ const zoomBy=f=>{view.zoom=Math.max(1,Math.min(1500,view.zoom*f));drawMap()};
 /* ---------- hamster goes boom (pixel-block explosion) ---------- */
 {const m=$("#mascot");let timer=null,busy=false;
  const calm=matchMedia("(prefers-reduced-motion:reduce)");
- const arm=()=>{if(busy||timer)return;m.classList.add("swell");timer=setTimeout(explode,2000)};
+ const arm=()=>{if(busy||timer)return;m.classList.add("swell");timer=setTimeout(explode,1000)};
  const disarm=()=>{if(busy)return;clearTimeout(timer);timer=null;m.classList.remove("swell")};
  m.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")arm()});
  m.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")disarm()});
@@ -1133,7 +1179,8 @@ setName("Strawberry Diary");render();
 })();
 </script>
 
-<section id="shelf" hidden aria-label="Bookshelf"><div class="scroll"></div><button type="button" id="addbook" hidden>+ Add a book</button>
+<section id="shelf" hidden aria-label="Bookshelf"><div class="scroll"></div>
+<form id="find" class="px" role="search"><input type="search" id="findq" placeholder="Search books…" aria-label="Search books by title or author" autocomplete="off"><div id="found" aria-live="polite"></div></form><button type="button" id="addbook" hidden>+ Add a book</button>
 <div id="peek" class="px right" hidden></div></section>
 <div id="bookpage" role="dialog" aria-modal="true" aria-label="Book logs" hidden></div>
 <script>
@@ -1202,7 +1249,20 @@ const meter=b=>`<div class="meter" role="progressbar" aria-valuemin="0" aria-val
 const status=b=>!b?"Not logged":pct(b)===100?"Finished":pct(b)>0?"Reading":"On the shelf";
 function marks(){box.querySelectorAll(".bk").forEach(g=>{const n=+g.dataset.slot,b=logged[n],r=books[n];
  g.setAttribute("aria-label",b?b.title:"Empty book "+(n+1));
- g.querySelector(".mark").innerHTML=b?R(r.x+r.w/2-1,r.y-3,2,6,"#ffd23f"):""})}
+ g.querySelector(".mark").innerHTML=b?R(r.x+r.w/2-1,r.y-3,2,6,"#ffd23f"):""});search()}
+/* search: list matching books and light up their spines */
+const findq=document.getElementById("findq"),found=document.getElementById("found");
+function search(){
+ const q=findq.value.trim().toLowerCase();
+ const hits=q?Object.values(logged).filter(b=>(b.title+" "+(b.author||"")).toLowerCase().includes(q)).sort((a,b)=>a.title.localeCompare(b.title)):[];
+ const slots=new Set(hits.map(b=>+b.slot));
+ box.querySelectorAll(".bk").forEach(g=>{const on=slots.has(+g.dataset.slot);g.classList.toggle("hit",on);g.classList.toggle("miss",!!q&&!on)});
+ found.innerHTML=!q?"":hits.map(b=>`<button type="button" data-find="${+b.slot}">${h(b.title)}${b.author?` <span class="dim">· ${h(b.author)}</span>`:""}</button>`).join("")||"<p>No books found.</p>";
+}
+const show1=n=>{const sc=box.getBoundingClientRect(),r=box.querySelector(`.bk[data-slot="${n}"]`).getBoundingClientRect();box.scrollLeft+=r.left-sc.left-sc.width/2;openBook(n)};
+findq.addEventListener("input",search);
+found.addEventListener("click",e=>{const b=e.target.closest("[data-find]");if(b)show1(+b.dataset.find)});
+document.getElementById("find").addEventListener("submit",e=>{e.preventDefault();const b=found.querySelector("[data-find]");if(b)show1(+b.dataset.find)});
 let current=null;
 function hover(g){
  if(current===g)return;current?.classList.remove("on");current=g;
@@ -1260,6 +1320,17 @@ document.addEventListener("click",e=>{if(e.target.closest("#tabs")){hover(null);
  store=d;mine=(await u?.isOwner())??false;add.hidden=!mine;
  store.collection("settings").onSnapshot(s=>{logged={};s.docs.forEach(x=>{const v=x.data();if(v?.kind==="book"&&books[v.slot])logged[v.slot]=v});marks()},()=>{});
 })();
+})();
+</script>
+<script>
+/* analog clock on the home page */
+(()=>{const q=id=>document.getElementById(id);
+ q("ticks").innerHTML=Array.from({length:12},(_,i)=>`<line x1="50" y1="7" x2="50" y2="${i%3?11:14}" stroke-width="${i%3?1.2:2.4}" transform="rotate(${i*30} 50 50)"/>`).join("");
+ const turn=(id,deg)=>q(id).setAttribute("transform",`rotate(${deg} 50 50)`);
+ const tick=()=>{const d=new Date(),sec=d.getSeconds(),min=d.getMinutes()+sec/60;
+  turn("s-hand",sec*6);turn("m-hand",min*6);turn("h-hand",(d.getHours()%12+min/60)*30);
+  q("clock").setAttribute("aria-label","Clock showing "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}))};
+ tick();setInterval(tick,250);
 })();
 </script>
 </body></html>
